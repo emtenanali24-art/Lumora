@@ -4019,15 +4019,7 @@ html { zoom: var(--z); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 997px)  { :root { --z: .70; } }
 @media (max-width: 895px)  { :root { --z: .62; } }
 @media (max-width: 793px)  { :root { --z: .55; } }
-@media (max-width: 703px)  { :root { --z: .49; } }
-@media (max-width: 626px)  { :root { --z: .44; } }
-@media (max-width: 562px)  { :root { --z: .39; } }
-@media (max-width: 498px)  { :root { --z: .35; } }
-@media (max-width: 447px)  { :root { --z: .31; } }
-@media (max-width: 396px)  { :root { --z: .27; } }
-@media (max-width: 345px)  { :root { --z: .24; } }
-@media (max-width: 306px)  { :root { --z: .21; } }
-@media (max-width: 268px)  { :root { --z: .19; } }
+@media (max-width: 767px) { :root { --z: 1; } }
 
 /* النوافذ المنبثقة (تسجيل الدخول، السلة والمفضلة، زر الإيميل) تبقى بحجمها الطبيعي حتى تنفع على التليفون */
 .loginwrap, .drawer, .mail { zoom: calc(1 / var(--z)); --vw: 1vw; }
@@ -4179,81 +4171,206 @@ body .shop .row { column-gap: 36px; }
   html body .loginbox.acct .close { top: 18px !important; right: 20px !important; width: 28px; height: 28px; }
 }
 
-/* ===== التليفون بالطول: نفس التصميم لكن أكبر ===== */
-@media (max-width: 379px) and (orientation: portrait) { :root { --z: .46; } }
-@media (min-width: 380px) and (max-width: 404px) and (orientation: portrait) { :root { --z: .50; } }
-@media (min-width: 405px) and (max-width: 600px) and (orientation: portrait) { :root { --z: .53; } }
-@media (max-width: 340px) and (orientation: portrait) { :root { --z: .41; } }
-@media (max-width: 600px) and (orientation: portrait) {
-  :root { --full: calc(100vh / var(--z)); }
-  @supports (height: 100svh) { :root { --full: calc(100svh / var(--z)); } }
+.m-page { display: contents; }
+/* ===== التليفون: صور كبيرة، وكل قسم في صفحة ===== */
+@media (max-width: 767px) {
+  :root { --hh: 132px; --page: calc(100svh - var(--hh)); }
+  html { scroll-padding-top: var(--hh); }
 
-  html body .header { padding: 8px 10px; column-gap: 6px; }
-  html body .header .brand-icon { width: 44px; height: 44px; padding: 4px; }
-  html body .header .brand-name { font-size: 1.8rem; }
-  html body .header .brand-sub { font-size: .55rem; }
-  html body .header .menu { gap: 0; }
-  html body .header .menu a { width: 72px; min-width: 0; padding-inline: 0; }
-  html body .header .tools { gap: 6px; }
-  html body .header .tools svg { width: 28px; height: 28px; }
+  /* الهيدر: سطرين، كبير وكل شي باين */
+  html body #home .header { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "brand tools" "menu menu"; align-content: center; align-items: center; row-gap: 8px !important; width: 100% !important; left: 0 !important; right: 0 !important; height: var(--hh) !important; min-height: 0 !important; margin: 0 !important; padding: 8px 12px !important; box-sizing: border-box; }
+  html body #home .header > svg { display: block !important; position: absolute !important; width: 0 !important; height: 0 !important; overflow: hidden; }
+  html body #home .header .brand { grid-area: brand; display: flex !important; align-items: center; gap: 6px !important; margin: 0 !important; }
+  html body #home .header .brand > svg { width: 34px !important; height: 40px !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+  html body #home .header .brand-name { font-size: 32px !important; }
+  html body #home .header .brand-sub { font-size: 10px !important; white-space: nowrap; }
+  html body #home .header .tools { grid-area: tools; position: static !important; display: flex !important; gap: 12px !important; margin: 0 !important; }
+  html body #home .header .tools > * { width: 28px !important; height: 30px !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
+  html body #home .header .tools svg { width: 27px !important; height: 27px !important; }
+  html body #home .header .menu { grid-area: menu; position: static !important; transform: none !important; width: 100% !important; display: flex !important; justify-content: space-around !important; gap: 0 !important; margin: 0 !important; }
+  html body #home .header .menu a { display: flex !important; flex-direction: column; align-items: center; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; font-size: 17px !important; letter-spacing: 0 !important; }
+  html body #home .header .menu svg { width: 28px !important; height: 26px !important; }
 
-  /* الصفحة الأولى على شاشة كاملة */
-  html body #home, html body #home > .card { height: var(--full) !important; min-height: var(--full) !important; }
-  html body #home > .card { --d: 400px; --t: 130px; --gap: 0px; --drop: 0px; padding: 28px 22px; grid-template-rows: var(--hdr) auto auto; row-gap: 150px; align-content: center; }
-  html body #home .slide { gap: 24px; }
-  html body #home .slide .text { min-width: 0; margin: 0; padding: 0; }
-  html body #home .slide .text h1 { font-size: 4.4rem; }
-  html body #home .slide .text p { font-size: 1.5rem; }
-  html body #home .slide .text .btn { font-size: 1.4rem; min-width: 0; padding-inline: 0; }
-  html body #home .thumbs { justify-content: center; gap: 4px; }
+  /* الأولى: العنوان، الدائرة الكبيرة في النص، وتحتها 4 دوائر */
+  html body #home { height: auto !important; max-height: none !important; }
+  html body #home .card { height: 100svh !important; min-height: 100svh !important; max-height: none !important; display: flex !important; flex-direction: column; justify-content: space-evenly; padding: var(--hh) 0 10px !important; box-sizing: border-box; }
+  html body #home .card .slide { display: none !important; position: static !important; flex-direction: column !important; align-items: center !important; gap: 2svh !important; width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 16px !important; box-sizing: border-box; text-align: center; }
+  html body #c1:checked ~ .card .s1, html body #c2:checked ~ .card .s2, html body #c3:checked ~ .card .s3, html body #c4:checked ~ .card .s4 { display: flex !important; }
+  html body #home .slide .text { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  html body #home .slide .text h1 { font-size: 9vw !important; line-height: 1.1 !important; margin: 0 0 6px !important; white-space: nowrap; }
+  html body #home .slide .text p { font-size: 14px !important; line-height: 1.45 !important; margin: 0 0 8px !important; }
+  html body #home .slide .circle { flex: none !important; width: min(78vw, 40svh) !important; height: auto !important; aspect-ratio: 1; margin: 0 !important; }
+  html body #home .thumbs { position: static !important; display: flex !important; justify-content: center; align-items: center; gap: 6px !important; width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 8px !important; box-sizing: border-box; }
+  html body #home .thumbs .thumb { width: 20vw !important; min-width: 0 !important; margin: 0 !important; padding: 5px !important; font-size: 12px !important; }
+  html body #home .thumbs .thumb img { width: 100% !important; height: auto !important; aspect-ratio: 1; }
 
-  /* Collection على شاشة كاملة: 3 جنب بعض */
-  html body .collection { min-height: var(--full); align-content: center; padding: 100px 10px 40px; overflow: hidden; }
-  html body .collection .collection-title { font-size: 6rem; }
-  html body .collection .col-intro { font-size: 1.6rem !important; }
-  html body .collection .col-grid { flex-wrap: nowrap; gap: 20px; }
-  html body .collection .col-item { zoom: .74; flex: 0 0 320px; }
-  html body .collection .col-main { height: 660px; }
-  html body .collection .col-mini { width: 150px; height: 230px; right: -6px; }
+  /* Collection: كل واحدة في صفحة، الصورة وتحتها الفيديو */
+  html body #collection .col-grid { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  html body #collection .col-item { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 1.2svh; width: 100% !important; height: auto !important; min-height: var(--page); margin: 0 !important; padding: 8px 0 !important; box-sizing: border-box; }
+  html body #collection :is(.col-main, .col-mini) { position: relative !important; inset: auto !important; width: auto !important; max-width: 88vw !important; margin: 0 !important; }
+  html body #collection .col-main { height: 42svh !important; aspect-ratio: .846; }
+  html body #collection .col-mini { height: 32svh !important; aspect-ratio: .746; }
+  html body #collection :is(.col-main img, .col-mini video) { width: 100% !important; height: 100% !important; object-fit: cover; }
+  html body #collection .col-item .col-name { font-size: 20px !important; margin: 0 !important; }
+  html body #collection .col-item .col-desc { font-size: 14px !important; margin: 0 !important; }
 
-  /* باقي الأقسام: مسافات صغيرة وعناوين أكبر */
-  html body .shop { padding: 70px 10px 30px; }
-  html body .shop .row { gap: 14px; padding-inline: 6px; scroll-padding-inline: 6px; }
-  html body .shop .row .product { zoom: .88; }
-  html body .gallery { padding: 60px 0 40px; }
-  html body .gallery .gallery-heading { font-size: 4.6rem; }
-  html body .gallery .lead { font-size: 1.7rem; }
-  html body .gallery .odd { zoom: 1.35; }
-  html body .about { padding: 60px 12px 30px; }
-  html body .about .feat-head { margin-top: 90px; }
-  html body .about .feat-title, html body .why h2, html body .footer .contact-title { font-size: 4rem; }
-  html body .about :is(.perks, .trust), html body .why + .trust, html body .footer .contact-grid { flex-wrap: nowrap; gap: 10px; padding-inline: 4px; }
-  html body :is(.perks, .trust) li { zoom: .82; flex: 1 1 0; min-width: 0; font-size: 1.15rem; }
-  html body .why { padding: 40px 12px 10px; }
-  html body .why + .trust { padding-top: 24px; padding-bottom: 30px; margin-top: 0; }
-  html body .footer { padding: 60px 8px 30px; }
-  html body .footer .contact-grid > * { zoom: .93; flex-shrink: 1; min-width: 0; }
+  /* Shop: صورتين كبار، والباقي بالمصباح */
+  html body #shop { min-height: var(--page); }
+  html body #shop .row { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; width: 100% !important; box-sizing: border-box; padding: 10px 16px !important; scroll-padding-inline: 16px; column-gap: 20px !important; }
+  html body #shop .row > .product { display: block !important; flex: 0 0 calc((100% - 20px) / 2) !important; width: auto !important; min-width: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
+  html body #shop .row > .product .pic { width: 100% !important; min-width: 0 !important; height: auto !important; aspect-ratio: .75; margin: 0 !important; }
+  html body #shop .row > .product .pic img { width: 100% !important; height: 100% !important; object-fit: cover; }
+
+  /* الأشكال الغريبة: صورتين كبار */
+  html body #unusual { min-height: var(--page); display: flex !important; flex-direction: column; justify-content: center; }
+  html body #unusual .track { gap: 5vw !important; }
+  html body #unusual .track .odd { flex: 0 0 43vw !important; width: 43vw !important; min-width: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
+  html body #unusual .odd > label:not(.buy):not(.like) { display: block; width: 100% !important; height: auto !important; aspect-ratio: .7; }
+  html body #unusual .odd > label:not(.buy):not(.like) img { width: 100% !important; height: 100% !important; object-fit: cover; }
+
+  /* About: الفيديو فوق والكلام تحته */
+  html body #about .world { display: flex !important; flex-direction: column !important; align-items: center; justify-content: center; gap: 2svh !important; min-height: var(--page); margin: 0 !important; padding: 10px 20px !important; box-sizing: border-box; text-align: center; }
+  html body #about .frame { width: auto !important; max-width: 88vw !important; height: 48svh !important; aspect-ratio: .82; margin: 0 !important; }
+  html body #about .frame video { width: 100% !important; height: 100% !important; object-fit: cover; }
+  html body #about .words { width: 100% !important; margin: 0 !important; padding: 0 !important; text-align: center !important; }
+  html body #about .words h2 { font-size: 9vw !important; line-height: 1.1 !important; margin: 4px 0 !important; }
+  html body #about .words p { font-size: 15px !important; line-height: 1.45 !important; margin-bottom: 8px !important; }
+
+  /* المميزات، ليش تطلب من لمارا، التواصل: كل واحد في صفحة، 4 مع بعض */
+  html body .m-page, html body #contact { display: flex !important; flex-direction: column; justify-content: center; min-height: var(--page); box-sizing: border-box; }
+  html body .m-page:has(.why) { background: #c39b72; }
+  html body .m-page > :is(.why, .trust) { background: transparent !important; margin-block: 0 !important; padding-block: 8px !important; }
+  html body .m-page .section-heading, html body #contact .contact-title { font-size: 9vw !important; line-height: 1.15 !important; }
+  html body .m-page ul, html body #contact .contact-grid { display: grid !important; grid-template-columns: repeat(2, 43vw) !important; justify-content: center; gap: 14px !important; width: 100% !important; margin: 14px 0 0 !important; padding: 0 !important; }
+  html body .m-page ul > li, html body #contact .contact-grid .cc { width: 43vw !important; min-width: 0 !important; height: auto !important; min-height: 43vw !important; margin: 0 !important; padding: 12px !important; box-sizing: border-box; }
+  html body .m-page ul > li, html body .m-page ul > li small, html body #contact .cc :is(b, span) { font-size: 13px !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
+  html body .m-page ul > li b { font-size: 15px !important; }
+  html body .m-page ul > li :is(i, svg), html body #contact .cc svg { width: 34px !important; height: 34px !important; flex: none; box-sizing: border-box !important; padding: 7px !important; }
+  html body .m-page ul > li i { display: grid; place-items: center; padding: 0 !important; margin-inline: auto !important; line-height: 34px !important; }
+  html body #contact .social { zoom: 1.4; }
 }
-/* التليفون بالعرض */
-@media (max-height: 500px) and (max-width: 1000px) and (orientation: landscape) {
-  :root { --z: .48; --vh: calc(1vh / var(--z)); }
+
+@media (max-width: 767px) {
+  html body #shop .shop-heading { font-size: 9vw !important; margin-block: 6px !important; }
+  html body #shop .shop-desc { font-size: 13px !important; line-height: 1.4 !important; margin-block: 4px !important; }
+  html body #shop .filters { display: flex !important; flex-wrap: wrap !important; justify-content: center; gap: 4px 14px !important; margin-block: 6px !important; padding-inline: 8px !important; }
+  html body #shop .filters a { font-size: 13px !important; margin: 0 !important; padding-block: 3px !important; }
+  html body #about .frame { height: 42svh !important; }
 }
-/* فتحات فيديو الخلفية محسوبة على اللابتوب: نشيلها في التليفون */
-@media (max-width: 1000px) and (max-height: 500px), (max-width: 600px) {
-  body #home .bg-media { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* ===== التليفون: ضبط المقاسات والترتيب ===== */
+@media (max-width: 767px) {
+  :root { --hh: 66px; }
+
+  /* الهيدر: كله في سطر واحد */
+  html body #home .header { display: flex !important; flex-wrap: nowrap; justify-content: space-between !important; align-items: center; gap: 1vw !important; padding: 6px 1.5vw !important; }
+  html body #home .header .brand { gap: 1vw !important; flex: 0 0 auto; }
+  html body #home .header .brand > svg { width: 6vw !important; height: 8vw !important; }
+  html body #home .header .brand-name { font-size: 5.4vw !important; }
+  html body #home .header .brand-sub { font-size: 1.9vw !important; letter-spacing: 0 !important; }
+  html body #home .header .menu { width: auto !important; flex: 0 0 auto; gap: 1.8vw !important; }
+  html body #home .header .menu a { font-size: 2.9vw !important; }
+  html body #home .header .menu svg { width: 5.6vw !important; height: 5.6vw !important; }
+  html body #home .header .tools { flex: 0 0 auto; gap: 1.4vw !important; }
+  html body #home .header .tools > * { width: 5.2vw !important; height: 6vw !important; }
+  html body #home .header .tools svg { width: 5.2vw !important; height: 5.2vw !important; }
+
+  /* الأولى: الكلام على اليسار، دائرة أصغر، بدون الدوائر الفارغة */
+  html body #home :is(.bgs, .bulbs) { display: none !important; }
+  html body #home .card .slide { text-align: left !important; }
+  html body #home .slide .text { align-self: stretch; text-align: left !important; }
+  html body #home .slide .text h1 { font-size: 8vw !important; }
+  html body #home .slide .text p { font-size: 12.5px !important; max-width: 88% !important; }
+  html body #home .slide .text .btn { font-size: 11.5px !important; }
+  html body #home .slide .circle { width: min(62vw, 34svh) !important; align-self: center; }
+
+  /* العناوين في سطر واحد */
+  html body .section-heading, html body #contact .contact-title { white-space: nowrap; }
+  html body #collection .collection-title { font-size: 11vw !important; }
+  html body #contact .contact-title { font-size: 7vw !important; }
+
+  /* Collection: نفس اللابتوب، الفيديو لاصق في الصورة والاسم تحتها جنب الفيديو */
+  html body #collection .col-item { display: block !important; position: relative; width: 92vw !important; min-height: 0; margin: 0 auto 34px !important; padding: 16px 0 !important; }
+  html body #collection .col-main { width: 72vw !important; max-width: none !important; height: auto !important; aspect-ratio: .846; padding: 3px !important; outline-offset: 3px !important; }
+  html body #collection .col-mini { position: absolute !important; right: 0 !important; left: auto !important; top: 52vw !important; width: 40vw !important; height: auto !important; aspect-ratio: .746; z-index: 2; }
+  html body #collection .col-item :is(.col-name, .col-desc) { width: 48vw !important; text-align: center !important; margin: 0 !important; position: static !important; }
+  html body #collection .col-item .col-name { font-size: 15px !important; margin-top: 12px !important; }
+  html body #collection .col-item .col-desc { font-size: 11px !important; }
+
+  /* Shop */
+  html body #shop .shop-heading { font-size: 11vw !important; }
+  html body #shop .shop-desc { font-size: 11.5px !important; }
+  html body #shop .filters { flex-wrap: nowrap !important; gap: 2.6vw !important; padding-inline: 4px !important; }
+  html body #shop .filters a { font-size: 2.85vw !important; white-space: nowrap; }
+  html body #shop .group { margin: 4px 0 !important; padding: 0 !important; }
+  html body #shop .group-title { font-size: 15px !important; margin: 4px 0 !important; }
+  html body #shop .row { padding: 8px 16px 4px !important; }
+  html body #shop .row > .product { position: relative !important; --ph: calc((100vw - 52px) / 2 / .75); }
+  html body #shop .row > .product .pic { border-width: 2px !important; outline-width: 1px !important; outline-offset: 2px !important; }
+  html body #shop .row > .product > .info { position: absolute !important; top: calc(var(--ph) - 40px) !important; bottom: auto !important; left: 7px !important; right: 7px !important; width: auto !important; height: 32px; margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center; justify-content: space-between; translate: none !important; transform: none !important; z-index: 3; }
+  html body #shop .row > .product > .info::before { display: none; }
+  html body #shop .product > .info :is(.price, .price .amount) { font-size: 11px !important; margin: 0 !important; }
+  html body #shop .product > .info .actions { display: flex; gap: 5px; position: static !important; margin: 0 !important; }
+  html body #shop .product > .info :is(.add, .heart) { position: static !important; width: 28px !important; height: 28px !important; min-width: 0 !important; font-size: 14px !important; margin: 0 !important; }
+  html body #shop .row .product :is(.product-name, .product-desc) { position: static !important; transform: none !important; text-align: center; }
+  html body #shop .row .product .product-name { font-size: 11px !important; margin-top: 8px !important; }
+  html body #shop .row .product .product-desc { font-size: 9px !important; }
+  html body #shop .group .pager { margin: 0 !important; padding-block: 0 !important; min-height: 0 !important; }
+
+  /* الأشكال الغريبة: قوس بنفس شكل اللابتوب */
+  html body #unusual .gallery-heading { font-size: 8.6vw !important; }
+  html body #unusual .lead { font-size: 12px !important; line-height: 1.5 !important; }
+  html body #unusual .odd > label:not(.buy):not(.like) { aspect-ratio: .79; }
+
+  /* About */
+  html body #about .frame { height: 34svh !important; border-width: 3px !important; outline-offset: 4px !important; }
+  html body #about .words small { font-size: 10px !important; }
+  html body #about .words h2 { font-size: 7vw !important; white-space: nowrap; }
+  html body #about .words p { font-size: 12.5px !important; max-width: 300px !important; margin-inline: auto !important; }
+  html body #about .words .solid { display: inline-flex !important; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px !important; }
+
+  /* الدوائر: أصغر والكلام داخلها */
+  html body .m-page ul, html body #contact .contact-grid { grid-template-columns: repeat(2, 38vw) !important; gap: 16px !important; }
+  html body .m-page ul > li, html body #contact .contact-grid .cc { width: 38vw !important; height: 38vw !important; min-height: 0 !important; padding: 8px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+  html body .m-page ul > li, html body .m-page ul > li small, html body #contact .cc :is(b, span) { font-size: 2.6vw !important; line-height: 1.3 !important; margin: 0 !important; overflow-wrap: anywhere; }
+  html body .m-page ul > li b { font-size: 3vw !important; margin: 0 0 3px !important; }
+  html body .m-page ul > li :is(i, svg), html body #contact .cc svg { width: 26px !important; height: 26px !important; min-height: 0 !important; padding: 5px !important; margin: 0 0 4px !important; }
+  html body .m-page ul > li i { padding: 0 !important; line-height: 26px !important; font-size: 13px !important; }
+  html body #contact .social { zoom: .9; }
 }
-@media (max-width: 600px) and (orientation: portrait) {
-  html body .collection h2.collection-title { font-size: 6rem !important; }
-  html body .gallery h2.gallery-heading { font-size: 4.6rem !important; }
-  html body :is(.collection-title, .gallery-heading) .wave-letter { font-size: inherit !important; }
+
+/* دوائر التحميل متاع الفيديو على التليفون */
+video::-webkit-media-controls, video::-webkit-media-controls-enclosure, video::-webkit-media-controls-overlay-enclosure, video::-webkit-media-controls-overlay-play-button, video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-internal-media-controls-loading-panel { display: none !important; }
+@media (max-width: 767px) {
+  html body .why .section-heading { font-size: 7vw !important; }
 }
-@media (max-width: 340px) and (orientation: portrait) {
-  html body .collection .col-item { zoom: .67; }
-  html body .collection .col-grid { gap: 14px; }
+
+/* فتحات الدوائر في تظليل الفيديو محسوبة لمكان اللابتوب، فنشيلوها في التليفون */
+@media (max-width: 767px) {
+  html body #home .bg-media, html body #home .bg-media::after, html body #home .bg-media video { -webkit-mask: none !important; mask: none !important; clip-path: none !important; }
+  html body #home .header .tools { gap: 1vw !important; }
+  html body #home .header .menu { gap: 1.4vw !important; }
 }
-@media (max-width: 340px) and (orientation: portrait) {
-  html body #home > .card { --d: 350px; --t: 112px; padding-inline: 16px; }
-  html body #home .slide { gap: 16px; }
-  html body #home .slide .text h1 { font-size: 4rem; }
-  html body .shop .row .product { zoom: .79; }
+
+@media (max-width: 767px) {
+  html body #collection { padding-inline: 0 !important; overflow-x: clip; align-items: stretch; }
+  html body #collection .col-grid { max-width: 100% !important; }
+  html body #collection .col-item { left: 0 !important; transform: none; }
 }
+
+@media (max-width: 767px) {
+  html body #shop .row > .product > .info { top: 0 !important; left: 0 !important; right: 0 !important; height: auto !important; aspect-ratio: .75; align-items: flex-end !important; padding: 0 7px 8px !important; box-sizing: border-box; }
+  html body #shop .row .product .product-desc { display: none !important; }
+  html body #shop .row { padding-bottom: 0 !important; }
+}
+
+@media (max-width: 767px) {
+  html body #shop .row > .product > .info .price { position: static !important; inset: auto !important; width: auto !important; min-width: 0 !important; height: 28px !important; min-height: 0 !important; padding: 0 7px !important; display: grid !important; place-items: center; box-sizing: border-box; }
+  html body #shop .row > .product > .info :is(.add, .heart) { min-height: 0 !important; max-height: 28px !important; padding: 0 !important; border-radius: 50% !important; }
+  html body #shop .row > .product > .info .actions { align-items: center; }
+  html body #shop .row { padding-top: 14px !important; }
+}
+
+@media (max-width: 767px) { html body #shop .row > .product > .info .heart { font-size: 0 !important; display: grid !important; place-items: center; } }
+
