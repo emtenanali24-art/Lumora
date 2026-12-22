@@ -4247,3 +4247,13 @@ body .shop .row { column-gap: 36px; }
   html body .gallery h2.gallery-heading { font-size: 4.6rem !important; }
   html body :is(.collection-title, .gallery-heading) .wave-letter { font-size: inherit !important; }
 }
+@media (max-width: 340px) and (orientation: portrait) {
+  html body .collection .col-item { zoom: .67; }
+  html body .collection .col-grid { gap: 14px; }
+}
+@media (max-width: 340px) and (orientation: portrait) {
+  html body #home > .card { --d: 350px; --t: 112px; padding-inline: 16px; }
+  html body #home .slide { gap: 16px; }
+  html body #home .slide .text h1 { font-size: 4rem; }
+  html body .shop .row .product { zoom: .79; }
+}
