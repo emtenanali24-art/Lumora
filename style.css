@@ -4179,40 +4179,71 @@ body .shop .row { column-gap: 36px; }
   html body .loginbox.acct .close { top: 18px !important; right: 20px !important; width: 28px; height: 28px; }
 }
 
-/* ===== التليفون: نفس تصميم اللابتوب بدون تغيير، وكل قسم على شاشة بروحه ===== */
-@media (max-width: 379px) and (orientation: portrait) { :root { --z: .27; } }
-@media (min-width: 380px) and (max-width: 429px) and (orientation: portrait) { :root { --z: .30; } }
-@media (min-width: 430px) and (max-width: 600px) and (orientation: portrait) { :root { --z: .33; } }
+/* ===== التليفون بالطول: نفس التصميم لكن أكبر ===== */
+@media (max-width: 379px) and (orientation: portrait) { :root { --z: .46; } }
+@media (min-width: 380px) and (max-width: 404px) and (orientation: portrait) { :root { --z: .50; } }
+@media (min-width: 405px) and (max-width: 600px) and (orientation: portrait) { :root { --z: .53; } }
+@media (max-width: 340px) and (orientation: portrait) { :root { --z: .41; } }
 @media (max-width: 600px) and (orientation: portrait) {
   :root { --full: calc(100vh / var(--z)); }
   @supports (height: 100svh) { :root { --full: calc(100svh / var(--z)); } }
+
+  html body .header { padding: 8px 10px; column-gap: 6px; }
+  html body .header .brand-icon { width: 44px; height: 44px; padding: 4px; }
+  html body .header .brand-name { font-size: 1.8rem; }
+  html body .header .brand-sub { font-size: .55rem; }
+  html body .header .menu { gap: 0; }
+  html body .header .menu a { width: 72px; min-width: 0; padding-inline: 0; }
+  html body .header .tools { gap: 6px; }
+  html body .header .tools svg { width: 28px; height: 28px; }
+
+  /* الصفحة الأولى على شاشة كاملة */
   html body #home, html body #home > .card { height: var(--full) !important; min-height: var(--full) !important; }
-  html body #home > .card { --d: 403px; --t: 94px; grid-template-rows: var(--hdr) auto auto; row-gap: 30px; align-content: center; }
-  html body :is(.collection, .shop, .gallery, .about, .footer) { min-height: var(--full); align-content: center; padding-top: 100px; }
+  html body #home > .card { --d: 400px; --t: 130px; --gap: 0px; --drop: 0px; padding: 28px 22px; grid-template-rows: var(--hdr) auto auto; row-gap: 150px; align-content: center; }
+  html body #home .slide { gap: 24px; }
+  html body #home .slide .text { min-width: 0; margin: 0; padding: 0; }
+  html body #home .slide .text h1 { font-size: 4.4rem; }
+  html body #home .slide .text p { font-size: 1.5rem; }
+  html body #home .slide .text .btn { font-size: 1.4rem; min-width: 0; padding-inline: 0; }
+  html body #home .thumbs { justify-content: center; gap: 4px; }
+
+  /* Collection على شاشة كاملة: 3 جنب بعض */
+  html body .collection { min-height: var(--full); align-content: center; padding: 100px 10px 40px; overflow: hidden; }
+  html body .collection .collection-title { font-size: 6rem; }
+  html body .collection .col-intro { font-size: 1.6rem !important; }
+  html body .collection .col-grid { flex-wrap: nowrap; gap: 20px; }
+  html body .collection .col-item { zoom: .74; flex: 0 0 320px; }
+  html body .collection .col-main { height: 660px; }
+  html body .collection .col-mini { width: 150px; height: 230px; right: -6px; }
+
+  /* باقي الأقسام: مسافات صغيرة وعناوين أكبر */
+  html body .shop { padding: 70px 10px 30px; }
+  html body .shop .row { gap: 14px; padding-inline: 6px; scroll-padding-inline: 6px; }
+  html body .shop .row .product { zoom: .88; }
+  html body .gallery { padding: 60px 0 40px; }
+  html body .gallery .gallery-heading { font-size: 4.6rem; }
+  html body .gallery .lead { font-size: 1.7rem; }
+  html body .gallery .odd { zoom: 1.35; }
+  html body .about { padding: 60px 12px 30px; }
+  html body .about .feat-head { margin-top: 90px; }
+  html body .about .feat-title, html body .why h2, html body .footer .contact-title { font-size: 4rem; }
+  html body .about :is(.perks, .trust), html body .why + .trust, html body .footer .contact-grid { flex-wrap: nowrap; gap: 10px; padding-inline: 4px; }
+  html body :is(.perks, .trust) li { zoom: .82; flex: 1 1 0; min-width: 0; font-size: 1.15rem; }
+  html body .why { padding: 40px 12px 10px; }
+  html body .why + .trust { padding-top: 24px; padding-bottom: 30px; margin-top: 0; }
+  html body .footer { padding: 60px 8px 30px; }
+  html body .footer .contact-grid > * { zoom: .93; flex-shrink: 1; min-width: 0; }
 }
-/* التليفون بالعرض: زي شاشة اللابتوب بالضبط */
+/* التليفون بالعرض */
 @media (max-height: 500px) and (max-width: 1000px) and (orientation: landscape) {
-  :root { --z: .48; --vh: calc(1vh / var(--z)); --full: calc(100vh / var(--z)); }
-  @supports (height: 100svh) { :root { --vh: calc(1svh / var(--z)); --full: calc(100svh / var(--z)); } }
-  html body #home, html body #home > .card { height: var(--full) !important; min-height: var(--full) !important; }
-  html body :is(.collection, .shop, .gallery, .about, .footer) { min-height: var(--full); align-content: center; }
+  :root { --z: .48; --vh: calc(1vh / var(--z)); }
 }
-/* الصفحة الأولى و Collection: مسافات أقل وعناصر أكبر (بنفس الترتيب) */
-@media (max-width: 600px) and (orientation: portrait) {
-  html body #home, html body #home > .card { height: calc(var(--full) * .6) !important; min-height: 0 !important; }
-  html body #home > .card { --d: 520px; --t: 140px; --gap: 20px; --drop: 0px; row-gap: 40px; }
-  html body #home .slide .text h1 { font-size: 6rem; }
-  html body #home .slide .text p { font-size: 1.9rem; max-width: 560px; }
-  html body #home .slide .text .btn { font-size: 1.8rem; }
-  html body .collection { min-height: 0; padding: 130px 12px 70px; }
-  html body .collection .col-grid { flex-wrap: nowrap; gap: 36px; }
-  html body .collection .col-item { zoom: 1.05; }
-  html body .collection { overflow: hidden; }
-  html body .collection .col-mini { width: 150px; height: 210px; right: -16px; }
-  html body .collection .collection-title { font-size: 6.5rem; }
-  html body .collection .col-intro { font-size: 1.8rem !important; }
-}
-/* الفتحات في فيديو الخلفية محسوبة على اللابتوب: في التليفون تطلع دوائر فاضية */
+/* فتحات فيديو الخلفية محسوبة على اللابتوب: نشيلها في التليفون */
 @media (max-width: 1000px) and (max-height: 500px), (max-width: 600px) {
   body #home .bg-media { -webkit-mask-image: none !important; mask-image: none !important; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  html body .collection h2.collection-title { font-size: 6rem !important; }
+  html body .gallery h2.gallery-heading { font-size: 4.6rem !important; }
+  html body :is(.collection-title, .gallery-heading) .wave-letter { font-size: inherit !important; }
 }
