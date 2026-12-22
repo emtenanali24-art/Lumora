@@ -4178,3 +4178,41 @@ body .shop .row { column-gap: 36px; }
   html body .loginbox.acct .acct-switch .link-btn { font-size: .85rem !important; }
   html body .loginbox.acct .close { top: 18px !important; right: 20px !important; width: 28px; height: 28px; }
 }
+
+/* ===== التليفون: نفس تصميم اللابتوب بدون تغيير، وكل قسم على شاشة بروحه ===== */
+@media (max-width: 379px) and (orientation: portrait) { :root { --z: .27; } }
+@media (min-width: 380px) and (max-width: 429px) and (orientation: portrait) { :root { --z: .30; } }
+@media (min-width: 430px) and (max-width: 600px) and (orientation: portrait) { :root { --z: .33; } }
+@media (max-width: 600px) and (orientation: portrait) {
+  :root { --full: calc(100vh / var(--z)); }
+  @supports (height: 100svh) { :root { --full: calc(100svh / var(--z)); } }
+  html body #home, html body #home > .card { height: var(--full) !important; min-height: var(--full) !important; }
+  html body #home > .card { --d: 403px; --t: 94px; grid-template-rows: var(--hdr) auto auto; row-gap: 30px; align-content: center; }
+  html body :is(.collection, .shop, .gallery, .about, .footer) { min-height: var(--full); align-content: center; padding-top: 100px; }
+}
+/* التليفون بالعرض: زي شاشة اللابتوب بالضبط */
+@media (max-height: 500px) and (max-width: 1000px) and (orientation: landscape) {
+  :root { --z: .48; --vh: calc(1vh / var(--z)); --full: calc(100vh / var(--z)); }
+  @supports (height: 100svh) { :root { --vh: calc(1svh / var(--z)); --full: calc(100svh / var(--z)); } }
+  html body #home, html body #home > .card { height: var(--full) !important; min-height: var(--full) !important; }
+  html body :is(.collection, .shop, .gallery, .about, .footer) { min-height: var(--full); align-content: center; }
+}
+/* الصفحة الأولى و Collection: مسافات أقل وعناصر أكبر (بنفس الترتيب) */
+@media (max-width: 600px) and (orientation: portrait) {
+  html body #home, html body #home > .card { height: calc(var(--full) * .6) !important; min-height: 0 !important; }
+  html body #home > .card { --d: 520px; --t: 140px; --gap: 20px; --drop: 0px; row-gap: 40px; }
+  html body #home .slide .text h1 { font-size: 6rem; }
+  html body #home .slide .text p { font-size: 1.9rem; max-width: 560px; }
+  html body #home .slide .text .btn { font-size: 1.8rem; }
+  html body .collection { min-height: 0; padding: 130px 12px 70px; }
+  html body .collection .col-grid { flex-wrap: nowrap; gap: 36px; }
+  html body .collection .col-item { zoom: 1.05; }
+  html body .collection { overflow: hidden; }
+  html body .collection .col-mini { width: 150px; height: 210px; right: -16px; }
+  html body .collection .collection-title { font-size: 6.5rem; }
+  html body .collection .col-intro { font-size: 1.8rem !important; }
+}
+/* الفتحات في فيديو الخلفية محسوبة على اللابتوب: في التليفون تطلع دوائر فاضية */
+@media (max-width: 1000px) and (max-height: 500px), (max-width: 600px) {
+  body #home .bg-media { -webkit-mask-image: none !important; mask-image: none !important; }
+}
